@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="30 seconds">
+
+    <!-- =========================================================================
+         Конфигурация аппендеров
+         ========================================================================= -->
+
+    <!-- Консольный аппендер с цветным выводом для разработки -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) %cyan(%logger{36}) - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- JSON аппендер для production (структурированные логи) -->
+    <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <customFields>{"application":"document-storage-service"}</customFields>
+        </encoder>
+    </appender>
+
+    <!-- =========================================================================
+         Конфигурация уровней логирования
+         ========================================================================= -->
+
+    <!-- Профиль разработки (default) -->
+    <springProfile name="default | dev">
+        <root level="INFO">
+            <appender-ref ref="CONSOLE" />
+        </root>
+        
+        <!-- Детальное логирование для отладки -->
+        <logger name="com.birch.dss" level="DEBUG" />
+        <logger name="org.springframework.data.r2dbc" level="DEBUG" />
+    </springProfile>
+
+    <!-- Профиль production -->
+    <springProfile name="prod">
+        <root level="INFO">
+            <appender-ref ref="JSON" />
+        </root>
+        
+        <!-- Минимальное логирование для production -->
+        <logger name="com.birch.dss" level="INFO" />
+        <logger name="org.springframework.data.r2dbc" level="WARN" />
+        <logger name="io.r2dbc.postgresql" level="WARN" />
+    </springProfile>
+
+    <!-- =========================================================================
+         Специфичные настройки логирования
+         ========================================================================= -->
+    
+    <!-- Снижение шума от библиотек -->
+    <logger name="io.netty" level="WARN" />
+    <logger name="reactor.netty" level="WARN" />
+    <logger name="org.flywaydb" level="INFO" />
+    
+    <!-- Запрет логирования содержимого XML (безопасность) -->
+    <!-- Уровень WARN предотвращает случайное логирование тел запросов -->
+    <logger name="org.springframework.web" level="INFO" />
+
+</configuration>

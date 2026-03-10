@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Agreement>
+    <Id>FIXTURE-002</Id>
+    <Parties>
+        <Party>
+            <Name>Party A</Name>
+            <Role>Provider</Role>
+        </Party>
+        <Party>
+            <Name>Party B</Name>
+            <Role>Receiver</Role>
+        </Party>
+    </Parties>
+    <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:SignedInfo>
+            <ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+            <ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+            <ds:Reference URI="">
+                <ds:Transforms>
+                    <ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+                </ds:Transforms>
+                <ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+                <ds:DigestValue>ABC123DEF456</ds:DigestValue>
+            </ds:Reference>
+        </ds:SignedInfo>
+        <ds:SignatureValue>
+            SGVsbG8gV29ybGQhIFRoaXMgaXMgYSBzaW11bGF0ZWQgc2lnbmF0dXJlIHZhbHVlLg==
+        </ds:SignatureValue>
+        <ds:KeyInfo>
+            <ds:X509Data>
+                <ds:X509Certificate>
+                    MIIDXTCCAkWgAwIBAgIJAJC1HiIAZAiUMA0Gcz93Nz93Nz93Nz93Nz93
+                </ds:X509Certificate>
+            </ds:X509Data>
+        </ds:KeyInfo>
+    </ds:Signature>
+    <BinaryData>SGVsbG8gV29ybGQh</BinaryData>
+    <Description>This agreement should be cleaned before storage</Description>
+</Agreement>

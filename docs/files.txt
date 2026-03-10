@@ -1,0 +1,53 @@
+document-storage-service/
+├── .mvn/
+│   └── wrapper/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── birch/
+│   │   │           └── dss/
+│   │   │               ├── DssApplication.java          # Точка входа
+│   │   │               ├── config/
+│   │   │               │   ├── DatabaseConfig.java      # Конфигурация R2DBC
+│   │   │               │   └── SnowflakeConfig.java     # Конфигурация генератора ID
+│   │   │               ├── controller/
+│   │   │               │   └── DocumentController.java  # REST Endpoints
+│   │   │               ├── domain/
+│   │   │               │   └── Document.java            # Entity (R2DBC)
+│   │   │               ├── repository/
+│   │   │               │   └── DocumentRepository.java  # Reactive Repository
+│   │   │               ├── service/
+│   │   │               │   ├── DocumentService.java     # Business Logic
+│   │   │               │   └── XmlCleanerService.java   # Logic for XML cleaning
+│   │   │               ├── util/
+│   │   │               │   └── SnowflakeIdGenerator.java# ID Generation Logic
+│   │   │               └── exception/
+│   │   │                   └── GlobalExceptionHandler.java # Error Handling
+│   │   └── resources/
+│   │       ├── db/
+│   │       │   └── migration/
+│   │       │       └── V1__init_schema.sql              # Flyway migration
+│   │       ├── application.yml                          # Main config
+│   │       └── logback-spring.xml                       # Logging config
+│   └── test/
+│       ├── java/
+│       │   └── com/
+│       │       └── birch/
+│       │           └── dss/
+│       │               ├── controller/
+│       │               │   └── DocumentControllerTest.java
+│       │               ├── service/
+│       │               │   └── XmlCleanerServiceTest.java
+│       │               └── util/
+│       │                   └── SnowflakeIdGeneratorTest.java
+│       └── resources/
+│           ├── application-test.yml
+│           └── fixtures/
+│               ├── valid_document.xml
+│               └── document_with_signature.xml
+├── docker-compose.yml                                   # Local DB setup
+├── mvnw                                                 # Maven wrapper
+├── mvnw.cmd
+├── pom.xml                                              # Project dependencies
+└── README.md                                            # Documentation

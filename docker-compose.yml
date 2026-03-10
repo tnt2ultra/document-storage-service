@@ -1,0 +1,76 @@
+# =============================================================================
+# Docker Compose для локальной разработки
+# =============================================================================
+# Использование: docker-compose up -d
+# Остановка: docker-compose down
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL база данных
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:15-alpine
+    container_name: dss-postgres
+    environment:
+      POSTGRES_DB: dss_db
+      POSTGRES_USER: dss_user
+      POSTGRES_PASSWORD: dss_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/main/resources/db/migration:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dss_user -d dss_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dss-network
+
+  # ---------------------------------------------------------------------------
+  # Prometheus для сбора метрик (опционально)
+  # ---------------------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: dss-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - dss-network
+    profiles:
+      - monitoring
+
+  # ---------------------------------------------------------------------------
+  # Grafana для визуализации метрик (опционально)
+  # ---------------------------------------------------------------------------
+  grafana:
+    image: grafana/grafana:latest
+    container_name: dss-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - dss-network
+    depends_on:
+      - prometheus
+    profiles:
+      - monitoring
+
+volumes:
+  postgres_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  dss-network:
+    driver: bridge

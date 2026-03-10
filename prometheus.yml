@@ -1,0 +1,13 @@
+# =============================================================================
+# Конфигурация Prometheus для сбора метрик
+# =============================================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'document-storage-service'
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+    metrics_path: '/actuator/prometheus'
